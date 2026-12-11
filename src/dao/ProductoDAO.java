@@ -26,7 +26,7 @@ public class ProductoDAO {
                 p.setNombreProducto(rs.getString("NombreProducto"));
                 p.setMarcaProducto(rs.getString("MarcaProducto"));
                 p.setCategoriaProducto(rs.getString("CategoriaProducto"));
-                p.setPrecioProducto(rs.getInt("PrecioProducto"));
+                p.setPrecioProducto(rs.getDouble("PrecioProducto"));
                 p.setStockProducto(rs.getInt("StockProducto"));
                 lista.add(p);
             }

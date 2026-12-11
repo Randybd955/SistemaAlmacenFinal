@@ -67,7 +67,7 @@ public class LoginFrame extends JFrame {
         String pass = new String(txtPassword.getPassword()).trim();
 
         if (user.isEmpty() || pass.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Debe ingresar su usuario y contraseña.", "Campos vacíos", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "debe ingresar su usuario y contraseña, si no está registrado debe registrarse", "Campos vacíos", JOptionPane.WARNING_MESSAGE);
             return;
         }
 

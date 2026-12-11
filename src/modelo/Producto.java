@@ -6,17 +6,17 @@ public class Producto {
     private String nombreProducto;
     private String marcaProducto;
     private String categoriaProducto;
-    private int precioProducto;
+    private double precioProducto;
     private int stockProducto;
 
     public Producto() {}
 
-    public Producto(int id, String nombreProducto, String marcaProducto, String categoriaProducto, int precioProducto, int stockProducto) {
+    public Producto(int id, String nombreProducto, String marcaProducto, String categoriaProducto, double precioproducto2, int stockProducto) {
         this.id = id;
         this.nombreProducto = nombreProducto;
         this.marcaProducto = marcaProducto;
         this.categoriaProducto = categoriaProducto;
-        this.precioProducto = precioProducto;
+        this.precioProducto = precioproducto2;
         this.stockProducto = stockProducto;
     }
 
@@ -32,8 +32,8 @@ public class Producto {
     public String getCategoriaProducto() { return categoriaProducto; }
     public void setCategoriaProducto(String categoriaProducto) { this.categoriaProducto = categoriaProducto; }
 
-    public int getPrecioProducto() { return precioProducto; }
-    public void setPrecioProducto(int precioProducto) { this.precioProducto = precioProducto; }
+    public double getPrecioProducto() { return precioProducto; }
+    public void setPrecioProducto(double precioProducto) { this.precioProducto = precioProducto; }
 
     public int getStockProducto() { return stockProducto; }
     public void setStockProducto(int stockProducto) { this.stockProducto = stockProducto; }

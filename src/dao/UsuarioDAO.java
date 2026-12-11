@@ -18,7 +18,7 @@ import patrones.EntidadFactory;
  * PROPÓSITO: Centralizar operaciones de login, registro, consulta, actualización y eliminación de usuarios.
  */
 public class UsuarioDAO {
-
+	// Patrón DAO + Factory: valida credenciales y construye el Usuario mediante EntidadFactory
     public Usuario autenticar(String userName, String password) {
         String sql = "SELECT idUser, UserName, Nombre, Apellido, Telefono, Email, Password " +
                      "FROM usuarios WHERE UserName = ? AND Password = ?";
@@ -46,7 +46,7 @@ public class UsuarioDAO {
         }
         return null;
     }
-
+ // Patrón DAO: consulta existencia de UserName en la tabla usuarios
     public boolean existeUserName(String userName) {
         String sql = "SELECT 1 FROM usuarios WHERE UserName = ? LIMIT 1";
         Connection cn = ConexionBD.getInstancia().getConexion();
@@ -62,7 +62,7 @@ public class UsuarioDAO {
         }
         return false;
     }
-
+ // Patrón DAO: inserta un nuevo registro de Usuario usando consulta preparada
     public boolean registrar(Usuario u) {
         String sql = "INSERT INTO usuarios (UserName, Nombre, Apellido, Telefono, Email, Password) " +
                      "VALUES (?, ?, ?, ?, ?, ?)";
@@ -82,7 +82,7 @@ public class UsuarioDAO {
         }
         return false;
     }
-
+ // Patrón DAO + Factory: obtiene la lista de usuarios instanciándolos con EntidadFactory
     public List<Usuario> listarTodos() {
         List<Usuario> lista = new ArrayList<>();
         String sql = "SELECT idUser, UserName, Nombre, Apellido, Telefono, Email, Password " +
@@ -108,7 +108,7 @@ public class UsuarioDAO {
         }
         return lista;
     }
-
+ // Patrón DAO: actualiza los datos de un usuario existente por idUser
     public boolean actualizar(Usuario u) {
         String sql = "UPDATE usuarios SET UserName = ?, Nombre = ?, Apellido = ?, " +
                      "Telefono = ?, Email = ?, Password = ? WHERE idUser = ?";
@@ -129,7 +129,7 @@ public class UsuarioDAO {
         }
         return false;
     }
-
+ // Patrón DAO: elimina un usuario de la tabla usuarios por idUser
     public boolean eliminar(int idUser) {
         String sql = "DELETE FROM usuarios WHERE idUser = ?";
         Connection cn = ConexionBD.getInstancia().getConexion();

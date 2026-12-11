@@ -8,30 +8,38 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import modelo.Producto;
-import patrones.EntidadFactory;
 
+//Patrón DAO: centraliza las operaciones CRUD de Producto sobre la tabla productos
 public class ProductoDAO {
-
-    public List<Producto> listarTodos() {
+	// Obtiene la conexión única mediante Singleton y consulta todos los productos
+	public List<Producto> listarTodos() {
         List<Producto> lista = new ArrayList<>();
         Connection cn = ConexionBD.getInstancia().getConexion();
         if (cn == null) return lista;
 
-        try (PreparedStatement ps = cn.prepareStatement("SELECT * FROM productos LIMIT 1");
+        String sql = "SELECT * FROM productos";
+        try (PreparedStatement ps = cn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
-            java.sql.ResultSetMetaData meta = rs.getMetaData();
-            for (int i = 1; i <= meta.getColumnCount(); i++) {
-                System.out.println("Columna " + i + ": " + meta.getColumnName(i));
+            while (rs.next()) {
+                Producto p = new Producto();
+                p.setId(rs.getInt("idProducto"));
+                p.setNombreProducto(rs.getString("NombreProducto"));
+                p.setMarcaProducto(rs.getString("MarcaProducto"));
+                p.setCategoriaProducto(rs.getString("CategoriaProducto"));
+                p.setPrecioProducto(rs.getInt("PrecioProducto"));
+                p.setStockProducto(rs.getInt("StockProducto"));
+                lista.add(p);
             }
         } catch (SQLException e) {
-            System.err.println("Error: " + e.getMessage());
+            System.err.println("Error al listar productos: " + e.getMessage());
         }
         return lista;
-    }
-
+    } 
+    
+	// Patrón DAO: encapsula la operación INSERT de Producto en MySQL
     public boolean insertar(Producto p) {
-        String sql = "INSERT INTO productos (`Nombre Producto`, MarcaProducto, `Categoria Producto`, " +
-                     "`Precio Producto`, StockProducto) VALUES (?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO productos (NombreProducto, MarcaProducto, CategoriaProducto, " +
+                     "PrecioProducto, StockProducto) VALUES (?, ?, ?, ?, ?)";
         Connection cn = ConexionBD.getInstancia().getConexion();
         if (cn == null) return false;
 
@@ -39,7 +47,7 @@ public class ProductoDAO {
             ps.setString(1, p.getNombreProducto());
             ps.setString(2, p.getMarcaProducto());
             ps.setString(3, p.getCategoriaProducto());
-            ps.setInt(4, p.getPrecioProducto());
+            ps.setDouble(4, p.getPrecioProducto());
             ps.setInt(5, p.getStockProducto());
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
@@ -47,10 +55,10 @@ public class ProductoDAO {
         }
         return false;
     }
-
+ // Patrón DAO: encapsula la operación UPDATE de Producto por idProducto
     public boolean actualizar(Producto p) {
-        String sql = "UPDATE productos SET `Nombre Producto` = ?, MarcaProducto = ?, " +
-                     "`Categoria Producto` = ?, `Precio Producto` = ?, StockProducto = ? " +
+        String sql = "UPDATE productos SET NombreProducto = ?, MarcaProducto = ?, " +
+                     "CategoriaProducto = ?, PrecioProducto = ?, StockProducto = ? " +
                      "WHERE idProducto = ?";
         Connection cn = ConexionBD.getInstancia().getConexion();
         if (cn == null) return false;
@@ -59,7 +67,7 @@ public class ProductoDAO {
             ps.setString(1, p.getNombreProducto());
             ps.setString(2, p.getMarcaProducto());
             ps.setString(3, p.getCategoriaProducto());
-            ps.setInt(4, p.getPrecioProducto());
+            ps.setDouble(4, p.getPrecioProducto());
             ps.setInt(5, p.getStockProducto());
             ps.setInt(6, p.getId());
             return ps.executeUpdate() > 0;
@@ -68,7 +76,7 @@ public class ProductoDAO {
         }
         return false;
     }
-
+ // Patrón DAO: encapsula la operación DELETE de Producto por idProducto
     public boolean eliminar(int idProducto) {
         String sql = "DELETE FROM productos WHERE idProducto = ?";
         Connection cn = ConexionBD.getInstancia().getConexion();

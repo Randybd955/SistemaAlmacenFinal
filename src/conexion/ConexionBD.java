@@ -15,10 +15,9 @@ public class ConexionBD {
     private static ConexionBD instancia;
     private Connection conexion;
 
-    private static final String URL =
-    		"jdbc:mysql://mysql-2773bfae-mysql-p1.g.aivencloud.com:12384/almacenitlafinal?sslMode=REQUIRED";
-    private static final String USUARIO = "avnadmin";
-    private static final String PASSWORD = "TU_PASSWORD_AIVEN";
+    private static final String JDBC_URL = "jdbc:mysql://mysql-2773bfae-mysql-p1.g.aivencloud.com:12384/almacenitlafinal?sslMode=REQUIRED&serverTimezone=UTC";
+    private static final String USERNAME = "estudiantes";
+    private static final String PASSWORD = "TU_PASSWORD_AQUI";
 
     private ConexionBD() {
         conectar();
@@ -34,7 +33,7 @@ public class ConexionBD {
     private void conectar() {
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
-            this.conexion = DriverManager.getConnection(URL, USUARIO, PASSWORD);
+            this.conexion = DriverManager.getConnection(JDBC_URL, USERNAME, PASSWORD);
             System.out.println("Conexión exitosa a la base de datos remota Aiven (almacenitlafinal)." );
         } catch (ClassNotFoundException e) {
             System.err.println("No se encontró el driver JDBC de MySQL: " + e.getMessage());

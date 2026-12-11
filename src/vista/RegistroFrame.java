@@ -72,12 +72,23 @@ public class RegistroFrame extends JFrame {
         String pass = new String(txtPassword.getPassword()).trim();
         String confirm = new String(txtConfirmar.getPassword()).trim();
 
-        if (userName.isEmpty() || nombre.isEmpty() || apellido.isEmpty() ||
-            telefono.isEmpty() || email.isEmpty() || pass.isEmpty() || confirm.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Todos los campos son obligatorios.", "Validación", JOptionPane.WARNING_MESSAGE);
-            return;
-        }
+        Object[][] campos = {
+                {userName, "Nombre de Usuario", txtUserName},
+                {nombre, "Nombre", txtNombre},
+                {apellido, "Apellido", txtApellido},
+                {telefono, "Teléfono", txtTelefono},
+                {email, "Correo Electrónico", txtEmail},
+                {pass, "Contraseña", txtPassword},
+                {confirm, "Confirmar Contraseña", txtConfirmar}
+            };
 
+            for (Object[] campo : campos) {
+                if (((String) campo[0]).isEmpty()) {
+                    JOptionPane.showMessageDialog(this, "Falta llenar el campo: " + campo[1] + ".", "Campo faltante", JOptionPane.WARNING_MESSAGE);
+                    ((java.awt.Component) campo[2]).requestFocus();
+                    return;
+                }
+            }
         if (!pass.equals(confirm)) {
             JOptionPane.showMessageDialog(this, "Las contraseñas no coinciden.", "Validación", JOptionPane.WARNING_MESSAGE);
             return;

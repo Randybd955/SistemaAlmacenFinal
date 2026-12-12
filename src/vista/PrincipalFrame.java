@@ -254,15 +254,46 @@ public class PrincipalFrame extends JFrame {
         form.add(new JLabel(""));
 
         JPanel botones = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 5));
+        JButton btnCrear = new JButton("Crear");
         JButton btnActualizar = new JButton("Actualizar");
         JButton btnEliminar = new JButton("Eliminar");
         JButton btnLimpiar = new JButton("Limpiar");
         JButton btnVolver = new JButton("Volver");
 
+        botones.add(btnCrear);
         botones.add(btnActualizar);
         botones.add(btnEliminar);
         botones.add(btnLimpiar);
         botones.add(btnVolver);
+        UsuarioDAO usuarioDAO = new UsuarioDAO();
+        btnCrear.addActionListener(e -> {
+            String userName = txtUserUsuario.getText().trim();
+            String nombre = txtUserNombre.getText().trim();
+            String apellido = txtUserApellido.getText().trim();
+            String telefono = txtUserTelefono.getText().trim();
+            String email = txtUserEmail.getText().trim();
+            String pass = new String(txtUserPass.getPassword()).trim();
+
+            if (userName.isEmpty() || nombre.isEmpty() || apellido.isEmpty() || pass.isEmpty()) {
+                JOptionPane.showMessageDialog(panel, "Completa UserName, Nombre, Apellido y Contraseña.");
+                return;
+            }
+
+            Usuario nuevo = EntidadFactory.crearUsuario(0, userName, nombre, apellido, telefono, email, pass);
+            if (usuarioDAO.registrar(nuevo)) {
+                cargarUsuarios();
+                txtUserId.setText("");
+                txtUserUsuario.setText("");
+                txtUserNombre.setText("");
+                txtUserApellido.setText("");
+                txtUserTelefono.setText("");
+                txtUserEmail.setText("");
+                txtUserPass.setText("");
+                JOptionPane.showMessageDialog(panel, "Usuario creado correctamente.");
+            } else {
+                JOptionPane.showMessageDialog(panel, "No se pudo crear el usuario (verifica si el UserName ya existe).");
+            }
+        });
 
         JPanel norte = new JPanel(new BorderLayout());
         norte.add(form, BorderLayout.CENTER);

@@ -31,3 +31,21 @@ Aplicación de escritorio en Java para la gestión de inventario y productos, co
 1. Abre el proyecto en Eclipse (`C:\Users\UserGPC\eclipse-workspace\SistemaAlmacenFinal`).
 2. Verifica que tu contraseña real y los parámetros de conexión estén configurados en el proyecto y que el servicio de base de datos esté activo.
 3. Ejecuta la clase principal (`Main.java`).
+
+## Gestión de usuarios — Botón Crear
+
+Se implementó la funcionalidad del botón **Crear** en `PrincipalFrame` para registrar nuevos usuarios directamente desde la pestaña de gestión de usuarios[cite: 1, 2, 3]:
+
+- Instanciación de `UsuarioDAO` y registro del `ActionListener` sobre `btnCrear`[cite: 2, 3].
+- Lectura y recorte de espacios (`trim()`) en `UserName`, `Nombre`, `Apellido`, `Teléfono`, `Email` y contraseña[cite: 2, 3].
+- Validación de campos obligatorios (`UserName`, `Nombre`, `Apellido` y contraseña) mediante `JOptionPane`[cite: 2, 3].
+- Creación de la entidad con `EntidadFactory.crearUsuario(...)` y guardado en base de datos mediante `usuarioDAO.registrar(nuevo)`[cite: 2, 3].
+- Actualización de la tabla llamando a `cargarUsuarios()`, limpieza de los campos del formulario y notificación de éxito o error[cite: 2, 3].
+
+## Cambios subidos a Git (`origin/main`)
+
+Archivos modificados y sincronizados en la rama `main`:
+
+- `src/vista/PrincipalFrame.java`[cite: 4, 5, 6]
+- `bin/vista/PrincipalFrame.class`[cite: 4, 5, 6]
+- `bin/vista/PrincipalFrame$2.class`[cite: 4, 5, 6]
